@@ -8,7 +8,7 @@ export const mockInterceptor: HttpInterceptorFn = (req, next) => {
   // Simulate network delay
   const MOCK_DELAY = 800;
 
-  if (url === '/api/auth/login' && method === 'POST') {
+  if (url === '/api/login' && method === 'POST') {
     const body = req.body as any;
     // Mock user response
     return of(new HttpResponse({
@@ -32,7 +32,7 @@ export const mockInterceptor: HttpInterceptorFn = (req, next) => {
     })).pipe(delay(MOCK_DELAY));
   }
 
-  if (url === '/api/auth/register' && method === 'POST') {
+  if (url === '/api/register' && method === 'POST') {
     const body = req.body as any;
     return of(new HttpResponse({
       status: 201,
@@ -64,7 +64,17 @@ export const mockInterceptor: HttpInterceptorFn = (req, next) => {
           status: 'IN_PROGRESS',
           priority: 'HIGH',
           createdAt: '2026-04-25T22:15:10.000Z',
-          updatedAt: '2026-04-25T22:30:05.000Z'
+          updatedAt: '2026-04-25T22:30:05.000Z',
+          user: {
+            id: '842341c3-ff91-421b-9a12-f5c11af6d54a',
+            name: 'Cliente Nuevo',
+            email: 'cliente@empresa.com'
+          },
+          assignedTo: {
+            id: '3cf7adda-e5b7-4cad-b3c3-7fd58edeadc8',
+            name: 'Técnico Soporte',
+            email: 'soporte@empresa.com'
+          }
         },
         {
           id: 'a1f8c02e-8b6b-3b2c-7e0d-3478bcdef56',
@@ -73,7 +83,12 @@ export const mockInterceptor: HttpInterceptorFn = (req, next) => {
           status: 'OPEN',
           priority: 'LOW',
           createdAt: '2026-04-25T18:10:00.000Z',
-          updatedAt: '2026-04-25T18:10:00.000Z'
+          updatedAt: '2026-04-25T18:10:00.000Z',
+          user: {
+            id: '842341c3-ff91-421b-9a12-f5c11af6d54a',
+            name: 'Otro Cliente',
+            email: 'otro@empresa.com'
+          }
         }
       ]
     })).pipe(delay(MOCK_DELAY));

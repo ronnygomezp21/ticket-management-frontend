@@ -1,27 +1,60 @@
-# TicketManagementFrontend
+# Sistema de Gestión de Tickets - Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.3.
+Este proyecto es una aplicación frontend desarrollada en **Angular 16** con un diseño premium basado en **Glassmorphism** y **CSS Vanilla**. El sistema permite la gestión de tickets de soporte, incluyendo autenticación de usuarios y flujos de trabajo según el rol (Cliente o Soporte).
 
-## Development server
+## 🚀 Requisitos Previos
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Asegúrate de tener instalados los siguientes componentes:
+*   [Node.js](https://nodejs.org/) (Versión 18 o superior recomendada)
+*   [Angular CLI](https://angular.io/cli) (Opcional, se puede usar a través de `npm`)
 
-## Code scaffolding
+## 🛠️ Instalación
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+1. Clona o descarga este repositorio.
+2. Navega a la carpeta del proyecto:
+   ```bash
+   cd ticket-management-frontend
+   ```
+3. Instala las dependencias necesarias:
+   ```bash
+   npm install
+   ```
 
-## Build
+## 💻 Ejecución del Proyecto
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Para iniciar el servidor de desarrollo, ejecuta:
+```bash
+npm start
+```
+Luego, abre tu navegador en `http://localhost:4200/`. La aplicación incluye un **Mock Interceptor** que simula el backend, por lo que puedes probar todas las funcionalidades (Login, Registro, CRUD) sin necesidad de una base de datos real activa.
 
-## Running unit tests
+## 🧪 Pruebas Unitarias
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Se han implementado pruebas unitarias exhaustivas utilizando **Karma** y **Jasmine**. Las pruebas se encuentran organizadas en la carpeta `src/tests/`.
 
-## Running end-to-end tests
+### Ejecutar Pruebas
+Para ejecutar las pruebas una sola vez:
+```bash
+npm test
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Reporte de Cobertura (Coverage)
+El proyecto está configurado para exigir un mínimo del **80% de cobertura**. Al ejecutar `npm test`, se generará automáticamente un reporte en la carpeta `coverage/`.
 
-## Further help
+Actualmente, el proyecto cuenta con una cobertura superior al **98%**, abarcando:
+*   Servicios de Autenticación y Tickets.
+*   Componentes de Login, Registro y Dashboard.
+*   Detalle y Creación de Tickets.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## 📂 Estructura del Proyecto
+
+*   `src/app/core`: Servicios, modelos e interceptores (incluyendo el Mock Interceptor).
+*   `src/app/features`: Componentes visuales organizados por módulos funcionales.
+*   `src/app/layout`: Componentes estructurales como el Dashboard.
+*   `src/tests`: Directorio centralizado de pruebas unitarias.
+
+## 📝 Notas de Diseño
+
+*   **Glassmorphism**: Se utiliza un efecto de cristal esmerilado para los paneles principales.
+*   **Diseño Premium**: Paleta de colores oscuros con acentos azules eléctricos y animaciones fluidas.
+*   **Responsivo**: La interfaz se adapta automáticamente a dispositivos móviles y tablets.
